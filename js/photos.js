@@ -109,6 +109,8 @@ const PHOTOS = [
     t: { zh: '釜山 Ananti Cove Lounge', en: 'Ananti Cove Lounge, Busan', ja: '釜山 Ananti Cove ラウンジ', ko: '부산 아난티 코브 라운지' } },
   { file: 'busan_ananti_cove_spa', cat: 'travel', w: 915, h: 1600, demo: true,
     t: { zh: '釜山 Ananti Cove Spa', en: 'Ananti Cove Spa, Busan', ja: '釜山 Ananti Cove スパ', ko: '부산 아난티 코브 스파' } },
+  { file: 'seoul_namsan_park', cat: 'travel', w: 1053, h: 1600, demo: true,
+    t: { zh: '首爾南山公園', en: 'Namsan Park, Seoul', ja: 'ソウル 南山公園', ko: '서울 남산공원' } },
 
   // ── mood — no place name, light and atmosphere ───────────
   { file: 'city_trail', cat: 'mood', w: 2400, h: 3200, demo: true,
