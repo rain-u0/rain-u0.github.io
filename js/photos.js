@@ -159,4 +159,6 @@ const PHOTOS = [
     t: { zh: '摩卡凝視', en: 'Mocha Gaze', ja: 'モカのまなざし', ko: '모카빛 눈맞춤' } },
   { file: 'meadow_snowball', cat: 'creatures', w: 922, h: 1600, demo: true,
     t: { zh: '草原雪球 [@wintchi_]', en: 'Meadow Snowball [@wintchi_]', ja: '草原の雪玉 [@wintchi_]', ko: '초원의 눈뭉치 [@wintchi_]' } },
+  { file: 'sofa_snowball', cat: 'creatures', w: 918, h: 1600, demo: true,
+    t: { zh: '沙發雪球 [@wintchi_]', en: 'Sofa Snowball [@wintchi_]', ja: 'ソファの雪玉 [@wintchi_]', ko: '소파 위 눈뭉치 [@wintchi_]' } },
 ];
