@@ -119,6 +119,8 @@ const PHOTOS = [
     t: { zh: '峇里島阿雅娜 Rock Bar', en: 'Rock Bar, AYANA Bali', ja: 'バリ AYANA ロックバー', ko: '발리 아야나 락바' } },
   { file: 'bali_ayana_sunset_bar', cat: 'travel', w: 922, h: 1600, demo: true,
     t: { zh: '峇里島阿雅娜海崖草坪', en: 'Clifftop Lawn, AYANA Bali', ja: 'バリ AYANA 崖上の芝生', ko: '발리 아야나 절벽 위 잔디밭' } },
+  { file: 'bali_ayana_luna', cat: 'travel', w: 920, h: 1600, demo: true,
+    t: { zh: '峇里島阿雅娜 Luna 屋頂酒吧', en: 'Luna Rooftop Bar, AYANA Bali', ja: 'バリ AYANA ルナ ルーフトップバー', ko: '발리 아야나 루나 루프탑 바' } },
 
   // ── mood — no place name, light and atmosphere ───────────
   { file: 'city_trail', cat: 'mood', w: 2400, h: 3200, demo: true,
