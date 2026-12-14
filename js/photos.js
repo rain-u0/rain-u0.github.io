@@ -115,6 +115,8 @@ const PHOTOS = [
     t: { zh: '首爾石村湖水公園', en: 'Seokchon Lake Park, Seoul', ja: 'ソウル 石村湖水公園', ko: '서울 석촌호수공원' } },
   { file: 'bali_ayana_resort', cat: 'travel', w: 917, h: 1600, demo: true,
     t: { zh: '峇里島阿雅娜度假村', en: 'AYANA Resort, Bali', ja: 'バリ AYANA リゾート', ko: '발리 아야나 리조트' } },
+  { file: 'bali_ayana_rock_bar', cat: 'travel', w: 915, h: 1600, demo: true,
+    t: { zh: '峇里島阿雅娜 Rock Bar', en: 'Rock Bar, AYANA Bali', ja: 'バリ AYANA ロックバー', ko: '발리 아야나 락바' } },
 
   // ── mood — no place name, light and atmosphere ───────────
   { file: 'city_trail', cat: 'mood', w: 2400, h: 3200, demo: true,
