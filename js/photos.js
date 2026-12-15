@@ -99,8 +99,6 @@ const PHOTOS = [
     t: { zh: '首爾夜櫻', en: 'Seoul Night Bloom', ja: 'ソウルの夜桜', ko: '서울 밤 벚꽃' } },
   { file: 'tenjin_fukuoka', cat: 'travel', w: 909, h: 1600, demo: true,
     t: { zh: '福岡天神', en: 'Tenjin, Fukuoka', ja: '福岡 天神', ko: '후쿠오카 텐진' } },
-  { file: 'sunlit_pool', cat: 'travel', w: 915, h: 1600, demo: true,
-    t: { zh: '晨光泳池', en: 'Sunlit Pool', ja: '陽だまりのプール', ko: '햇살 가득한 수영장' } },
   { file: 'hommachi_yanagawa', cat: 'travel', w: 1201, h: 1600, demo: true,
     t: { zh: '柳川本町', en: 'Hommachi, Yanagawa', ja: '柳川本町', ko: '야나가와 혼마치' } },
   { file: 'busan_club_d_oasis', cat: 'travel', w: 914, h: 1600, demo: true,
@@ -153,6 +151,8 @@ const PHOTOS = [
     t: { zh: '靜廳', en: 'Quiet Hall', ja: '静かな広間', ko: '고요한 홀' } },
   { file: 'lakeside', cat: 'mood', w: 915, h: 1600, demo: true,
     t: { zh: '湖畔', en: 'Lakeside', ja: '湖畔', ko: '호숫가' } },
+  { file: 'sunlit_pool', cat: 'mood', w: 915, h: 1600, demo: true,
+    t: { zh: '晨光泳池', en: 'Sunlit Pool', ja: '陽だまりのプール', ko: '햇살 가득한 수영장' } },
 
   // ── anime — anime-inspired ───────────────────────────────
   { file: 'promise_deep', cat: 'anime', w: 740, h: 1600, demo: true,
