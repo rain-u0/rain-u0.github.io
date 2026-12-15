@@ -67,6 +67,8 @@ const PHOTOS = [
     t: { zh: '柏林 腓特烈斯海因', en: 'Friedrichshain, Berlin', ja: 'ベルリン フリードリヒスハイン', ko: '베를린 프리드리히스하인' } },
   { file: 'konigssee', cat: 'travel', w: 2400, h: 3200, demo: true,
     t: { zh: '國王湖', en: 'Königssee', ja: 'ケーニヒス湖', ko: '쾨니히스 호수' } },
+  { file: 'linderhof', cat: 'travel', w: 1200, h: 1600, demo: true,
+    t: { zh: '林德霍夫', en: 'Linderhof', ja: 'リンダーホーフ', ko: '린더호프' } },
   { file: 'minxiong', cat: 'travel', w: 1326, h: 2820, demo: true,
     t: { zh: '嘉義民雄', en: 'Minxiong, Chiayi', ja: '嘉義 民雄', ko: '자이 민슝' } },
   { file: 'dapi_beizhen', cat: 'travel', w: 2400, h: 3200, demo: true,
