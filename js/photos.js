@@ -155,6 +155,8 @@ const PHOTOS = [
     t: { zh: '湖畔', en: 'Lakeside', ja: '湖畔', ko: '호숫가' } },
   { file: 'sunlit_pool', cat: 'mood', w: 915, h: 1600, demo: true,
     t: { zh: '晨光泳池', en: 'Sunlit Pool', ja: '陽だまりのプール', ko: '햇살 가득한 수영장' } },
+  { file: 'seaside_train', cat: 'mood', w: 911, h: 1600, demo: true,
+    t: { zh: '海線列車', en: 'Seaside Train', ja: '海沿いの列車', ko: '바닷가 열차' } },
 
   // ── anime — anime-inspired ───────────────────────────────
   { file: 'promise_deep', cat: 'anime', w: 740, h: 1600, demo: true,
