@@ -67,6 +67,9 @@ jobs:
           mkdir _site
           cp index.html index-en.html index-ja.html index-ko.html _site/
           cp adrain.html _site/
+          cp robots.txt sitemap.xml _site/
+          # Google Search Console's verification file, if one is added
+          cp google*.html _site/ 2>/dev/null || true
           cp -r css js images audio line _site/
 
       # Encoding takes about a second a photo, so keep the results

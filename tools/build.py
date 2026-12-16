@@ -13,6 +13,7 @@ Outputs
     index-en.html
     index-ja.html
     index-ko.html
+    sitemap.xml          every language page, with the gallery images
 
 Why a generator rather than four hand-kept files: four languages means
 four copies of the same ~230 lines of markup, and every structural fix
@@ -28,6 +29,7 @@ does not treat them specially.
 """
 
 import hashlib
+import html
 import json
 import re
 import sys
@@ -68,7 +70,17 @@ JS_KEYS = ["js.wallpaperOn", "js.wallpaperOff", "js.enlarge",
            "js.wallpaperAlt", "js.missing", "js.musicOn", "js.musicOff"]
 
 # Placeholders this script builds itself rather than looking up.
-SYNTHETIC = {"lang.switcher"}
+SYNTHETIC = {"lang.switcher", "seo.head", "gallery.static"}
+
+# Where the site is served. Search engines want absolute URLs in
+# canonical / hreflang / og tags and in the sitemap.
+SITE_URL = "https://rain-u0.github.io/"
+
+# og:locale wants a region; <html lang> does not.
+OG_LOCALE = {"zh": "zh_TW", "en": "en_US", "ja": "ja_JP", "ko": "ko_KR"}
+
+# The image shown when a page is shared on social media.
+OG_IMAGE = "images/me.jpg"
 
 # Keys read by this script instead of being substituted directly.
 INDIRECT = {"lang.label"}
@@ -118,11 +130,119 @@ def switcher(current):
     return '\n        '.join(rows)
 
 
-def build(template, strings, lang):
+def page_url(lang):
+    """Public URL of a language page. zh is the bare site root."""
+    return SITE_URL if lang == "zh" else SITE_URL + OUT[lang]
+
+
+def seo_head(strings, lang):
+    """canonical, hreflang alternates and Open Graph tags."""
+    rows = [f'<link rel="canonical" href="{page_url(lang)}">']
+    for other in LANGS:
+        rows.append(f'<link rel="alternate" hreflang="{strings["html.lang"][other]}" '
+                    f'href="{page_url(other)}">')
+    rows.append(f'<link rel="alternate" hreflang="x-default" href="{page_url("zh")}">')
+    # Values in strings.json are already HTML, so they go in as they are.
+    rows += [
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="rain_u.0">',
+        f'<meta property="og:title" content="{strings["site.title"][lang]}">',
+        f'<meta property="og:description" content="{strings["meta.description"][lang]}">',
+        f'<meta property="og:url" content="{page_url(lang)}">',
+        f'<meta property="og:image" content="{SITE_URL + OG_IMAGE}">',
+        f'<meta property="og:locale" content="{OG_LOCALE[lang]}">',
+        '<meta name="twitter:card" content="summary">',
+    ]
+    return '\n  '.join(rows)
+
+
+# ── Gallery, pre-rendered ──────────────────────────────────────
+#
+# js/main.js builds the gallery at runtime, so without this the HTML
+# a crawler fetches holds an empty <div id="gallery">, and image search
+# has nothing to find. The tiles below mirror buildShot() in main.js;
+# main.js still clears and rebuilds them on load, so behaviour is
+# unchanged and they only need to be close enough to be harmless.
+# They cost nothing on a phone: the gallery sits well below the first
+# screen and every img is loading="lazy", so the browser has not asked
+# for any of them by the time main.js replaces them.
+
+JS_STR = r"'((?:[^'\\]|\\.)*)'"
+ENTRY = re.compile(
+    r"\{ file: " + JS_STR + r", cat: " + JS_STR +
+    r", w: (\d+), h: (\d+), demo: (?:true|false),\s*"
+    r"t: \{ zh: " + JS_STR + ", en: " + JS_STR +
+    ", ja: " + JS_STR + ", ko: " + JS_STR + r" \} \}")
+
+
+def load_photos():
+    """Read js/photos.js. Its format is fixed by admin.js's serializer."""
+    text = (ROOT / "js" / "photos.js").read_text(encoding="utf-8")
+    unq = lambda s: re.sub(r"\\(.)", r"\1", s)
+    photos = []
+    for m in ENTRY.finditer(text):
+        file, cat, w, h, zh, en, ja, ko = m.groups()
+        photos.append({"file": unq(file), "cat": unq(cat), "w": int(w), "h": int(h),
+                       "t": {"zh": unq(zh), "en": unq(en), "ja": unq(ja), "ko": unq(ko)}})
+    expected = text.count("{ file: ")
+    if len(photos) != expected:
+        print(f"Build aborted:\n\n  - js/photos.js has {expected} entries "
+              f"but only {len(photos)} could be read")
+        sys.exit(1)
+    return photos
+
+
+def gallery_static(photos, strings, lang):
+    e = lambda s: html.escape(s, quote=True)
+    tiles = []
+    for i, p in enumerate(photos):
+        main, en = p["t"][lang], p["t"]["en"]
+        show_en = lang != "en" and en and en != main
+        alt = main + (" " + en if show_en else "")
+        ratio = f'{p["w"] / p["h"]:.4f}'
+        delay = f'{min(i % 8, 4) * 0.08:g}s'
+        src = "images/" + p["file"]
+        tiles.append(
+            f'<button class="shot reveal reveal--zoom" type="button" data-cat="{e(p["cat"])}" '
+            f'data-index="{i}" aria-label="{e(main + strings["js.enlarge"][lang])}" style="--d:{delay}">'
+            f'<div class="shot__frame" style="--ar:{ratio}"><picture>'
+            f'<source type="image/avif" srcset="{e(src)}.avif">'
+            f'<img alt="{e(alt)}" loading="lazy" decoding="async" '
+            f'width="{p["w"]}" height="{p["h"]}" src="{e(src)}.jpg"></picture></div>'
+            f'<div class="shot__cap"><b>{e(main)}</b><small>{e(en) if show_en else ""}</small></div>'
+            f'</button>')
+    return '\n          '.join(tiles)
+
+
+def sitemap(photos, strings):
+    """One <url> per language page, each listing the gallery images."""
+    x = lambda s: html.escape(s, quote=False)
+    images = ''.join(
+        f'\n    <image:image><image:loc>{x(SITE_URL + "images/" + p["file"] + ".jpg")}'
+        f'</image:loc></image:image>' for p in photos)
+    alternates = ''.join(
+        f'\n    <xhtml:link rel="alternate" hreflang="{strings["html.lang"][l]}" '
+        f'href="{page_url(l)}"/>' for l in LANGS)
+    urls = ''.join(
+        f'\n  <url>\n    <loc>{page_url(l)}</loc>{alternates}{images}\n  </url>'
+        for l in LANGS)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<!-- Generated by tools/build.py from js/photos.js. Do not edit. -->\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+            '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"\n'
+            '        xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+            + urls + '\n</urlset>\n')
+
+
+def build(template, strings, lang, photos):
     def sub(match):
         key = match.group(1)
         if key == "lang.switcher":
             return switcher(lang)
+        if key == "seo.head":
+            return seo_head(strings, lang)
+        if key == "gallery.static":
+            return gallery_static(photos, strings, lang)
         return strings[key][lang]
 
     page = PLACEHOLDER.sub(sub, template)
@@ -156,10 +276,15 @@ if problems:
         print("  -", p)
     sys.exit(1)
 
+photos = load_photos()
+
 for lang in LANGS:
     path = ROOT / OUT[lang]
-    path.write_text(build(template, strings, lang), encoding="utf-8")
+    path.write_text(build(template, strings, lang, photos), encoding="utf-8")
     print(f"  {OUT[lang]:18} {lang}")
+
+(ROOT / "sitemap.xml").write_text(sitemap(photos, strings), encoding="utf-8")
+print(f"  {'sitemap.xml':18} {len(LANGS)} pages, {len(photos)} images each")
 
 # Rewritten in place: it is a source file, not a generated one, so this
 # only ever swaps one query string for another.

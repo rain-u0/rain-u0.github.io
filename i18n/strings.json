@@ -23,10 +23,10 @@
   "lang.aria":        { "zh": "語言選擇", "en": "Language", "ja": "言語の選択", "ko": "언어 선택" },
 
   "meta.description": {
-    "zh": "手機桌布、隨筆與一些散落的紀錄。",
-    "en": "Phone wallpapers, notes, and a few scattered records.",
-    "ja": "スマホの壁紙と雑記、そして散らばった記録。",
-    "ko": "휴대폰 배경화면과 단상, 그리고 흩어진 기록."
+    "zh": "rain_u.0 的手機桌布與照片：旅行、氛圍、咖啡甜點與動物，每張都附鎖定畫面預覽。還有一些隨筆與散落的紀錄。",
+    "en": "Phone wallpapers and photos by rain_u.0: travel, mood, cafés and animals, each with a lock-screen preview. Plus a few notes and scattered records.",
+    "ja": "rain_u.0 のスマホ壁紙と写真。旅先、空気感、カフェとスイーツ、動物。どれもロック画面のプレビュー付き。雑記と散らばった記録も。",
+    "ko": "rain_u.0의 휴대폰 배경화면과 사진. 여행, 분위기, 카페와 디저트, 동물까지, 사진마다 잠금화면 미리보기가 있어요. 단상과 흩어진 기록도."
   },
 
   "nav.aria":      { "zh": "頁面導覽", "en": "Page navigation", "ja": "ページナビゲーション", "ko": "페이지 내비게이션" },
@@ -43,7 +43,12 @@
   "theme.forest": { "zh": "森林", "en": "Forest", "ja": "森",   "ko": "숲" },
   "theme.nebula": { "zh": "星雲", "en": "Nebula", "ja": "星雲", "ko": "성운" },
 
-  "site.title":  { "zh": "rain_u.0", "en": "rain_u.0", "ja": "rain_u.0", "ko": "rain_u.0" },
+  "site.title": {
+    "zh": "rain_u.0 — 手機桌布與照片",
+    "en": "rain_u.0 — Phone Wallpapers &amp; Photos",
+    "ja": "rain_u.0 — スマホ壁紙と写真",
+    "ko": "rain_u.0 — 휴대폰 배경화면과 사진"
+  },
 
   "hero.eyebrow": { "zh": "Wallpapers &amp; Notes", "en": "Wallpapers &amp; Notes", "ja": "Wallpapers &amp; Notes", "ko": "Wallpapers &amp; Notes" },
 

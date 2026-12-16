@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /adrain.html
+
+Sitemap: https://rain-u0.github.io/sitemap.xml
