@@ -159,6 +159,8 @@ const PHOTOS = [
     t: { zh: '湖畔', en: 'Lakeside', ja: '湖畔', ko: '호숫가' } },
   { file: 'sunlit_pool', cat: 'mood', w: 915, h: 1600, demo: true,
     t: { zh: '晨光泳池', en: 'Sunlit Pool', ja: '陽だまりのプール', ko: '햇살 가득한 수영장' } },
+  { file: 'hanok_courtyard', cat: 'mood', w: 912, h: 1600, demo: true,
+    t: { zh: '韓屋庭院', en: 'Hanok Courtyard', ja: '韓屋の庭', ko: '한옥 마당' } },
 
   // ── anime — anime-inspired ───────────────────────────────
   { file: 'promise_deep', cat: 'anime', w: 740, h: 1600, demo: true,
