@@ -79,6 +79,8 @@ const PHOTOS = [
     t: { zh: '瑞芳 黃金瀑布', en: 'Golden Waterfall, Ruifang', ja: '瑞芳 黄金の滝', ko: '루이팡 황금폭포' } },
   { file: 'toucheng', cat: 'travel', w: 1200, h: 1600, demo: true,
     t: { zh: '宜蘭頭城', en: 'Toucheng, Yilan', ja: '宜蘭 頭城', ko: '이란 터우청' } },
+  { file: 'taitung_duoliang', cat: 'travel', w: 911, h: 1600, demo: true,
+    t: { zh: '台東多良', en: 'Duoliang, Taitung', ja: '台東 多良', ko: '타이둥 둬량' } },
   { file: 'baisha_penghu', cat: 'travel', w: 2400, h: 1800, demo: true,
     t: { zh: '澎湖白沙', en: 'Baisha, Penghu', ja: '澎湖 白沙', ko: '펑후 바이사' } },
   { file: 'baisha_penghu_blackwhite', cat: 'travel', w: 2400, h: 1800, demo: true,
@@ -155,8 +157,6 @@ const PHOTOS = [
     t: { zh: '湖畔', en: 'Lakeside', ja: '湖畔', ko: '호숫가' } },
   { file: 'sunlit_pool', cat: 'mood', w: 915, h: 1600, demo: true,
     t: { zh: '晨光泳池', en: 'Sunlit Pool', ja: '陽だまりのプール', ko: '햇살 가득한 수영장' } },
-  { file: 'seaside_train', cat: 'mood', w: 911, h: 1600, demo: true,
-    t: { zh: '海線列車', en: 'Seaside Train', ja: '海沿いの列車', ko: '바닷가 열차' } },
 
   // ── anime — anime-inspired ───────────────────────────────
   { file: 'promise_deep', cat: 'anime', w: 740, h: 1600, demo: true,
