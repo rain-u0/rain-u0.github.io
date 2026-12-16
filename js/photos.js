@@ -115,6 +115,8 @@ const PHOTOS = [
     t: { zh: '首爾南山公園', en: 'Namsan Park, Seoul', ja: 'ソウル 南山公園', ko: '서울 남산공원' } },
   { file: 'seoul_seokchon_lake_park', cat: 'travel', w: 902, h: 1600, demo: true,
     t: { zh: '首爾石村湖水公園', en: 'Seokchon Lake Park, Seoul', ja: 'ソウル 石村湖水公園', ko: '서울 석촌호수공원' } },
+  { file: 'seoul_ewha_womans_university', cat: 'travel', w: 914, h: 1600, demo: true,
+    t: { zh: '首爾梨花女子大學', en: 'Ewha Womans University, Seoul', ja: 'ソウル 梨花女子大学', ko: '서울 이화여자대학교' } },
   { file: 'bali_ayana_resort', cat: 'travel', w: 917, h: 1600, demo: true,
     t: { zh: '峇里島阿雅娜度假村', en: 'AYANA Resort, Bali', ja: 'バリ AYANA リゾート', ko: '발리 아야나 리조트' } },
   { file: 'bali_ayana_rock_bar', cat: 'travel', w: 915, h: 1600, demo: true,
