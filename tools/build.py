@@ -152,6 +152,11 @@ def seo_head(strings, lang):
         f'<meta property="og:image" content="{SITE_URL + OG_IMAGE}">',
         f'<meta property="og:locale" content="{OG_LOCALE[lang]}">',
         '<meta name="twitter:card" content="summary">',
+        # The name Google prints above the result. Without this it
+        # falls back to the host and shows "GitHub".
+        '<script type="application/ld+json">'
+        '{"@context":"https://schema.org","@type":"WebSite",'
+        f'"name":"rain_u.0","url":"{SITE_URL}"}}</script>',
     ]
     return '\n  '.join(rows)
 
