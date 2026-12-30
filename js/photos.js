@@ -163,6 +163,8 @@ const PHOTOS = [
     t: { zh: '韓屋庭院', en: 'Hanok Courtyard', ja: '韓屋の庭', ko: '한옥 마당' } },
   { file: 'blue_bouquet', cat: 'mood', w: 737, h: 1600, demo: true,
     t: { zh: '藍色花束', en: 'Blue Bouquet', ja: '青い花束', ko: '파란 꽃다발' } },
+  { file: 'palm_in_light_snow', cat: 'mood', w: 902, h: 1600, demo: true,
+    t: { zh: '薄雪棕櫚', en: 'Palm in Light Snow', ja: '薄雪のヤシ', ko: '옅은 눈 속 야자수' } },
 
   // ── anime — anime-inspired ───────────────────────────────
   { file: 'promise_deep', cat: 'anime', w: 740, h: 1600, demo: true,
